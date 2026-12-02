@@ -120,24 +120,22 @@ h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.
 svg.room-art{display:block;width:100%;height:auto}
 
 .pin{
-  position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-100%);
-  display:flex;align-items:center;gap:3px;padding:3px 5px 3px 4px;border-radius:999px;
-  border:1px solid #D5E5F9;background:rgba(255,255,255,.97);
-  box-shadow:0 8px 16px -8px rgba(30,64,175,.55),0 1px 0 #fff inset;
-  font-family:inherit;font-size:10px;line-height:1;cursor:pointer;color:var(--blue-d);
+  position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+  width:32px;height:32px;padding:0;border-radius:50%;display:grid;place-items:center;
+  border:1.5px solid #FFFFFF;background:linear-gradient(160deg,#F7FBFF,#DCEBFC);
+  box-shadow:0 7px 14px -7px rgba(30,64,175,.6),0 0 0 1px #D3E4F8;
+  font-family:inherit;line-height:1;cursor:pointer;color:var(--blue-d);
   transition:transform .16s,background .2s,box-shadow .2s;z-index:3;
 }
-.pin .e{font-size:10.5px;line-height:1}
-.pin .n{font-size:8.5px;font-weight:800;color:#fff;background:linear-gradient(160deg,#60A5FA,#2563EB);
-  border-radius:999px;padding:2px 4px;min-width:13px;text-align:center;font-variant-numeric:tabular-nums}
-.pin::after{content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:7px;
-  background:#fff;border-right:1px solid #D5E5F9;border-bottom:1px solid #D5E5F9;
-  transform:translateX(-50%) rotate(45deg);border-radius:0 0 2px 0}
-.pin:active{transform:translate(-50%,-100%) scale(.93)}
-.pin.is-on{background:linear-gradient(160deg,#3B82F6,#1D4ED8);border-color:#1D4ED8;color:#fff;
-  box-shadow:0 8px 18px -8px rgba(29,78,216,.95)}
+.pin .e{font-size:14px;line-height:1;transform:translateY(.5px)}
+.pin .n{position:absolute;top:-5px;right:-6px;font-size:8px;font-weight:800;color:#fff;
+  background:linear-gradient(160deg,#60A5FA,#2563EB);border:1.4px solid #fff;border-radius:999px;
+  padding:1.5px 3.5px;min-width:14px;text-align:center;font-variant-numeric:tabular-nums;
+  box-shadow:0 2px 4px -1px rgba(29,78,216,.5)}
+.pin:active{transform:translate(-50%,-50%) scale(.92)}
+.pin.is-on{background:linear-gradient(160deg,#60A5FA,#1D4ED8);border-color:#BFDBFE;
+  box-shadow:0 8px 18px -7px rgba(29,78,216,.95),0 0 0 1px #3B82F6}
 .pin.is-on .n{background:#fff;color:#1D4ED8}
-.pin.is-on::after{background:#1D4ED8;border-color:#1D4ED8}
 
 /* room art (light) */
 .floor{fill:url(#gFloor)}
@@ -343,11 +341,9 @@ svg.room-art{display:block;width:100%;height:auto}
 [data-theme="dark"] .basket-weave{stroke:#35506F}
 [data-theme="dark"] .hoop{fill:#2C4462;stroke:#3A5578}[data-theme="dark"] .hoop-in{fill:#EAF3FC}
 [data-theme="dark"] .obj-shadow,[data-theme="dark"] .plant-shadow{fill:#000;opacity:.25}
-[data-theme="dark"] .pin{background:rgba(18,29,49,.97);border-color:#2E4464;color:#BFDBFE;
-  box-shadow:0 8px 16px -8px #000}
-[data-theme="dark"] .pin::after{background:#121D31;border-color:#2E4464}
+[data-theme="dark"] .pin{background:linear-gradient(160deg,#22344F,#16263D);border-color:#3A5378;color:#BFDBFE;
+  box-shadow:0 7px 14px -7px #000,0 0 0 1px #2E4464}
 [data-theme="dark"] .pin.is-on{background:linear-gradient(160deg,#3B82F6,#1D4ED8);color:#fff;border-color:#1D4ED8}
-[data-theme="dark"] .pin.is-on::after{background:#1D4ED8;border-color:#1D4ED8}
 
 /* chips */
 .chips{display:flex;gap:6px;overflow-x:auto;padding:11px 2px 2px;scrollbar-width:none}
@@ -743,11 +739,11 @@ footer{margin-top:22px;text-align:center;font-size:9.5px;color:var(--mute);line-
 </g>
 </g>
 </svg>
-      <button class="pin" data-cat="blog" style="--x:83.6%;--y:51.4%" aria-label="책상 · 노트북 일 보기"><span class="e">💻</span><span class="n" data-pin="blog">4</span></button>
-      <button class="pin" data-cat="coupon" style="--x:42.2%;--y:15.2%" aria-label="벽면 캘린더 일 보기"><span class="e">📅</span><span class="n" data-pin="coupon">4</span></button>
-      <button class="pin" data-cat="store" style="--x:60.6%;--y:73.2%" aria-label="택배 박스 일 보기"><span class="e">📦</span><span class="n" data-pin="store">3</span></button>
-      <button class="pin" data-cat="craft" style="--x:24.6%;--y:58.4%" aria-label="십자수 바구니 일 보기"><span class="e">🧶</span><span class="n" data-pin="craft">3</span></button>
-      <button class="pin" data-cat="admin" style="--x:33.2%;--y:34.6%" aria-label="서랍장 서류 일 보기"><span class="e">📋</span><span class="n" data-pin="admin">3</span></button>
+      <button class="pin" data-cat="blog" style="--x:84.2%;--y:49.6%" aria-label="책상 · 노트북 일 보기"><span class="e">💻</span><span class="n" data-pin="blog">4</span></button>
+      <button class="pin" data-cat="coupon" style="--x:39.6%;--y:13.6%" aria-label="벽면 캘린더 일 보기"><span class="e">📅</span><span class="n" data-pin="coupon">4</span></button>
+      <button class="pin" data-cat="store" style="--x:62.4%;--y:72.0%" aria-label="택배 박스 일 보기"><span class="e">📦</span><span class="n" data-pin="store">3</span></button>
+      <button class="pin" data-cat="craft" style="--x:22.4%;--y:56.6%" aria-label="십자수 바구니 일 보기"><span class="e">🧶</span><span class="n" data-pin="craft">3</span></button>
+      <button class="pin" data-cat="admin" style="--x:31.0%;--y:33.4%" aria-label="서랍장 서류 일 보기"><span class="e">📋</span><span class="n" data-pin="admin">3</span></button>
     </div>
     <div class="chips" id="chips">
       <button class="chip is-on" data-cat="all">🏠 전체 <span class="c" data-chip="all">17</span></button>
