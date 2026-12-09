@@ -532,7 +532,12 @@
 <script>
 (function(){
   "use strict";
-  var KEY = "jihyeon-exp-dashboard-v8";
+  var KEY = "jihyeon-exp-dashboard-v9";
+  var LEGACY_KEYS = [
+    "jihyeon-exp-dashboard-v8", "jihyeon-exp-dashboard-v7", "jihyeon-exp-dashboard-v6",
+    "jihyeon-exp-dashboard-v5", "jihyeon-exp-dashboard-v4", "jihyeon-exp-dashboard-v3",
+    "jihyeon-exp-dashboard-v2", "jihyeon-exp-dashboard-v1", "jihyeon-exp-dashboard"
+  ];
 
   var seed = [
     {
@@ -574,14 +579,12 @@
       platform: "레뷰",
       title: "[노원] 키라키라윤 월계인덕점",
       announce: "2026-12-09",
-      deadline: "2026-12-22",
-      status: "진행중",
-      note: "발표 대기",
+      deadline: "",
+      status: "완료",
+      note: "미선정(12/09) · 신청 58 / 선정 6 — 방문·리뷰 없음",
       keywords: ["5만원 이용권 방문형", "이자카야"],
       missions: [
-        { text: "방문 예약하기", done: false },
-        { text: "방문 후 촬영", done: false },
-        { text: "블로그 후기 등록", done: false }
+        { text: "미선정 확인 (12/09) · 더 할 일 없음", done: true }
       ],
       link: "https://www.revu.net/campaign/1447598",
       createdAt: "2026-12-03T14:40:00+09:00"
@@ -676,14 +679,12 @@
       platform: "미블",
       title: "[노원] 구법원고로케 중계은행사거리점",
       announce: "2026-12-08",
-      deadline: "2026-12-21",
-      status: "진행중",
-      note: "발표 대기",
+      deadline: "",
+      status: "완료",
+      note: "12/08 미선정 — 새 회차·노원 대안 3곳 제안함",
       keywords: ["1만 5천원 식사권", "2인 방문형"],
       missions: [
-        { text: "방문 예약하기 (최소 1일 전)", done: false },
-        { text: "방문 후 촬영 (사진 15장·동영상)", done: false },
-        { text: "블로그 후기 + 영수증리뷰 등록", done: false }
+        { text: "미선정 확인 (12/08) · 더 할 일 없음", done: true }
       ],
       link: "https://www.mrblog.net/campaigns/1157235",
       createdAt: "2026-12-03T17:00:00+09:00"
@@ -756,6 +757,40 @@
       ],
       link: "https://www.revu.net/campaign/1441700",
       createdAt: "2026-12-08T14:55:00+09:00"
+    },
+    {
+      id: "e-14",
+      platform: "레뷰",
+      title: "[건대] 산타모니카 건대",
+      announce: "2026-12-10",
+      deadline: "",
+      status: "진행중",
+      note: "발표 대기 · 신청 80 / 모집 10",
+      keywords: ["신청 80 / 모집 10", "레뷰 앱에서 직접 신청"],
+      missions: [
+        { text: "선정되면 방문 예약하기", done: false },
+        { text: "방문 후 촬영", done: false },
+        { text: "블로그 후기 등록", done: false }
+      ],
+      link: "https://www.revu.net/campaign/1447552",
+      createdAt: "2026-12-09T14:50:00+09:00"
+    },
+    {
+      id: "e-15",
+      platform: "레뷰",
+      title: "[의정부] 속초오징어시장 의정부점_A",
+      announce: "2026-12-11",
+      deadline: "",
+      status: "진행중",
+      note: "발표 대기 · 신청 42 / 모집 10",
+      keywords: ["신청 42 / 모집 10", "레뷰 앱에서 직접 신청"],
+      missions: [
+        { text: "선정되면 방문 예약하기", done: false },
+        { text: "방문 후 촬영", done: false },
+        { text: "블로그 후기 등록", done: false }
+      ],
+      link: "https://www.revu.net/campaign/1434474",
+      createdAt: "2026-12-09T14:50:00+09:00"
     }
   ];
 
@@ -773,14 +808,53 @@
   var $ = function(id){ return document.getElementById(id); };
   var listEl = $("list");
 
-  function load(){
+  function readArr(key){
     try{
-      var raw = localStorage.getItem(KEY);
-      if(!raw) return seed.slice();
+      var raw = localStorage.getItem(key);
+      if(!raw) return null;
       var parsed = JSON.parse(raw);
-      if(!Array.isArray(parsed)) return seed.slice();
-      return parsed;
-    }catch(e){ return seed.slice(); }
+      return Array.isArray(parsed) ? parsed : null;
+    }catch(e){ return null; }
+  }
+
+  /* 예전 저장본은 그대로 이어받되, 직접 체크해 둔 미션은 살린다 */
+  function mergeWithSeed(seedArr, oldArr){
+    var byId = {};
+    oldArr.forEach(function(o){ if(o && o.id) byId[o.id] = o; });
+    var out = seedArr.map(function(s){
+      var o = byId[s.id];
+      if(!o) return s;
+      var merged = {};
+      for(var k in s){ if(Object.prototype.hasOwnProperty.call(s,k)) merged[k] = s[k]; }
+      if(Array.isArray(o.missions) && Array.isArray(s.missions)){
+        merged.missions = s.missions.map(function(m){
+          var prev = o.missions.filter(function(p){ return p && p.text === m.text; })[0];
+          return { text: m.text, done: prev ? !!prev.done : !!m.done };
+        });
+      } else if(Array.isArray(o.missions) && !s.missions){
+        merged.missions = o.missions;
+      }
+      return merged;
+    });
+    oldArr.forEach(function(o){
+      if(!o || !o.id) return;
+      if(!seedArr.some(function(s){ return s.id === o.id; })) out.push(o);
+    });
+    return out;
+  }
+
+  function load(){
+    var arr = readArr(KEY);
+    if(arr) return arr;
+    for(var i=0;i<LEGACY_KEYS.length;i++){
+      var old = readArr(LEGACY_KEYS[i]);
+      if(old){
+        var merged = mergeWithSeed(seed, old);
+        try{ localStorage.setItem(KEY, JSON.stringify(merged)); }catch(e){}
+        return merged;
+      }
+    }
+    return seed.slice();
   }
   function save(){
     try{ localStorage.setItem(KEY, JSON.stringify(state.items)); }catch(e){}
