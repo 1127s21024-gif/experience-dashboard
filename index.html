@@ -534,8 +534,9 @@
 <script>
 (function(){
   "use strict";
-  var KEY = "jihyeon-exp-dashboard-v16";
+  var KEY = "jihyeon-exp-dashboard-v17";
   var LEGACY_KEYS = [
+    "jihyeon-exp-dashboard-v16",
     "jihyeon-exp-dashboard-v15",
     "jihyeon-exp-dashboard-v14",
     "jihyeon-exp-dashboard-v13",
@@ -856,11 +857,13 @@
       announce: "",
       deadline: "2026-12-23",
       status: "진행중",
-      note: "당첨(12/11) · 포포몬 채팅 예약 (토 12/13까지·미회신 시 자동 취소) · 리뷰 마감 12/23",
-      keywords: ["스탠다드 향수클래스 2인권 (7만원 상당)", "성수동1가 668-64 2층", "체험 금 14~18시 / 토·일 13~17시", "채팅 예약만 · 문자·전화는 체험 누락", "인스타 @laoc_seongsu"],
+      note: "당첨(12/11) · 12/19(토) 15:00 방문 예약 확정 · 리뷰 마감 12/23",
+      visit: "2026-12-19",
+      visitTime: "15:00",
+      keywords: ["스탠다드 향수클래스 2인권 (7만원 상당)", "성수동1가 668-64 2층", "12/19(토) 15:00 방문 확정", "체험 금 14~18시 / 토·일 13~17시", "인스타 @laoc_seongsu"],
       missions: [
-        { text: "포포몬 채팅으로 일정 조율 (토 12/13까지·미회신 시 자동 취소, 문자·전화 불가)", done: false },
-        { text: "희망 일정 고르기: 금 14~18시 / 토·일 13~17시 · 성수동1가 668-64 2층", done: false },
+        { text: "포포몬 채팅 예약 완료 — 12/19(토) 15:00 방문 확정", done: true },
+        { text: "방문 12/19(토) 15:00 · 성수동1가 668-64 2층 (매장 내부·만드는 과정 촬영)", done: false },
         { text: "촬영: 손에 든 향수·만드는 과정·매장 내부 필수 (스텝 얼굴 촬영 금지)", done: false },
         { text: "블로그 후기 12/23까지: 스폰서 배너(포포몬)·1,300자↑·사진 15장↑·10초 영상 1개↑·지도·인스타 링크", done: false },
         { text: "제목에 서울향수공방·서울숲놀거리·성수데이트 모두 포함, 본문 10회 이상 자연스럽게", done: false },
@@ -964,6 +967,13 @@
     var d = parseDay(str);
     if(!d) return "마감일 미정";
     return "마감 " + (d.getMonth()+1) + "." + String(d.getDate()).padStart(2,"0") + " (" + WD[d.getDay()] + ")";
+  }
+  function fmtVisit(it){
+    var d = parseDay(it.visit);
+    if(!d) return "미정";
+    var s = (d.getMonth()+1) + "." + String(d.getDate()).padStart(2,"0") + " (" + WD[d.getDay()] + ")";
+    if(it.visitTime) s += " " + it.visitTime;
+    return s;
   }
   function fmtToday(){
     var d = new Date();
@@ -1120,6 +1130,7 @@
 
     var metaBits = [];
     if(it.announce) metaBits.push("<span>발표 " + fmtShort(it.announce) + "</span>");
+    if(it.visit) metaBits.push("<span>방문 " + fmtVisit(it) + "</span>");
     metaBits.push("<span>" + fmtDeadline(it.deadline) + "</span>");
     metaBits.push("<span class=\"" + (isDone(it) ? "ok" : "") + "\">" + note + "</span>");
     var metaLine = metaBits.join('<span class="sep"></span>');
