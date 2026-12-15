@@ -534,8 +534,9 @@
 <script>
 (function(){
   "use strict";
-  var KEY = "jihyeon-exp-dashboard-v20";
+  var KEY = "jihyeon-exp-dashboard-v21";
   var LEGACY_KEYS = [
+    "jihyeon-exp-dashboard-v20",
     "jihyeon-exp-dashboard-v19",
     "jihyeon-exp-dashboard-v18",
     "jihyeon-exp-dashboard-v17",
@@ -667,14 +668,12 @@
       platform: "레뷰",
       title: "[노원] 에반더필라테스 중계",
       announce: "2026-12-15",
-      deadline: "2026-12-29",
-      status: "진행중",
-      note: "발표 대기",
+      deadline: "",
+      status: "완료",
+      note: "12/15 미선정(발표 12/15 확인) — 방문·리뷰 없음",
       keywords: ["1:1 개인레슨 1회", "방문형"],
       missions: [
-        { text: "방문 예약하기", done: false },
-        { text: "레슨 후 촬영", done: false },
-        { text: "블로그 후기 등록", done: false }
+        { text: "미선정 확인 (12/15) · 더 할 일 없음", done: true }
       ],
       link: "https://www.revu.net/campaign/1445654",
       createdAt: "2026-12-03T14:10:00+09:00"
@@ -903,11 +902,13 @@
       announce: "",
       deadline: "2026-12-30",
       status: "진행중",
-      note: "당첨(12/15) · 방문 일정 미정 — 예약 필요 · 콘텐츠 등록기간 12/16~12/30 (리뷰 마감 12/30)",
-      keywords: ["레이어드펌 / 히피펌 / 구름펌 중 택1", "1인 제한 · 매직 추가 +40,000원 / 뿌리펌 추가 +30,000원", "얼굴 공개 필수", "서울 중랑구 봉우재로33길 55 (상봉동, 마제스티) 2층", "콘텐츠 등록 12/16~12/30"],
+      note: "당첨(12/15) · 12/17(목) 16:00 방문 예약 확정(레이어드펌) · 콘텐츠 등록 12/16~12/30 (리뷰 마감 12/30) · 예약금 2만원은 방문 시 환불",
+      visit: "2026-12-17",
+      visitTime: "16:00",
+      keywords: ["12/17(목) 16:00 방문 확정 · 레이어드펌", "레이어드펌 / 히피펌 / 구름펌 중 택1", "1인 제한 · 매직 추가 +40,000원 / 뿌리펌 추가 +30,000원", "얼굴 공개 필수", "서울 중랑구 봉우재로33길 55 (상봉동, 마제스티) 2층", "콘텐츠 등록 12/16~12/30"],
       missions: [
-        { text: "방문 예약 잡기 (방문일 미정 — 레뷰 캠페인 안내대로 매장 예약)", done: false },
-        { text: "펌 선택: 레이어드펌 / 히피펌 / 구름펌 중 택1 (매직 +40,000원·뿌리펌 +30,000원은 추가)", done: false },
+        { text: "방문 예약 완료 — 12/17(목) 16:00 (네이버 톡톡 예약)", done: true },
+        { text: "시술 선택: 레이어드펌 (매직 +40,000원·뿌리펌 +30,000원은 추가)", done: true },
         { text: "방문 및 시술 (얼굴 공개 필수)", done: false },
         { text: "레뷰 콘텐츠 등록 12/16~12/30 (마감 12/30)", done: false }
       ],
