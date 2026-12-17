@@ -534,8 +534,9 @@
 <script>
 (function(){
   "use strict";
-  var KEY = "jihyeon-exp-dashboard-v23";
+  var KEY = "jihyeon-exp-dashboard-v24";
   var LEGACY_KEYS = [
+    "jihyeon-exp-dashboard-v23",
     "jihyeon-exp-dashboard-v22",
     "jihyeon-exp-dashboard-v21",
     "jihyeon-exp-dashboard-v20",
@@ -606,13 +607,13 @@
       announce: "2026-12-10",
       deadline: "2026-12-18",
       status: "완료",
-      note: "당첨(12/10) · 일주일 사용 12/11~12/18 · 12/18(금) 00:50 블로그 후기 발행 완료 (마감 12/18)",
+      note: "당첨(12/10) · 일주일 사용 12/11~12/18 · 12/18(금) 00:50 블로그 후기 발행 완료 (마감 12/18) · 레뷰 URL 등록 완료",
       keywords: ["체험 물감 20통(앱 내 사용)", "앱 체험", "전용 링크 mylore.kr/c/revu/11/s/2Gk9ODStsrxMBogzVLit"],
       missions: [
         { text: "마이로어 앱 설치 · 12/11(금) 체험 시작 (일주일)", done: true },
         { text: "도전·인증 화면 촬영 (다른 참여자 닉네임·사진 가리기)", done: true },
         { text: "블로그 후기 (1,000자·사진 15장·동영상·링크 1회)", done: true },
-        { text: "레뷰에 후기 URL 등록", done: false }
+        { text: "레뷰에 후기 URL 등록", done: true }
       ],
       link: "https://www.revu.net/campaign/1448092",
       createdAt: "2026-12-03T15:46:00+09:00"
@@ -623,13 +624,14 @@
       title: "맞점 전화·채팅 운세상담",
       announce: "2026-12-10",
       deadline: "2026-12-17",
-      status: "진행중",
-      note: "당첨(12/10) · 콘텐츠 12/11~12/17 · 인플루언서 9/33 · 상담은 직접",
+      status: "완료",
+      note: "당첨(12/10) · 콘텐츠 12/11~12/17 · 12/15 18:10 블로그 후기 발행 · 레뷰 URL 등록 완료 (마감 12/17)",
       keywords: ["전화상담 15분 = 3만 포인트", "비대면", "제목에 '맞점' 금지 · 앱 화면 캡처·AI 이미지 금지"],
       missions: [
-        { text: "맞점 앱 설치·가입 → [나의 맞점] 1:1문의에 '레뷰 포인트 요청'", done: false },
-        { text: "1:1문의에서 배정 상담사 확인 → 15분 전화상담 (직접)", done: false },
-        { text: "블로그 후기 (제목 '맞점' 금지·1,000자·사진 6장·동영상·배너 최상단)", done: false }
+        { text: "맞점 앱 설치·가입 → [나의 맞점] 1:1문의에 '레뷰 포인트 요청'", done: true },
+        { text: "1:1문의에서 배정 상담사 확인 → 15분 전화상담 (직접)", done: true },
+        { text: "블로그 후기 (제목 '맞점' 금지·1,000자·사진 6장·동영상·배너 최상단)", done: true },
+        { text: "레뷰에 후기 URL 등록", done: true }
       ],
       link: "https://www.revu.net/campaign/1448002",
       createdAt: "2026-12-03T15:47:00+09:00"
@@ -951,7 +953,7 @@
       if(Array.isArray(o.missions) && Array.isArray(s.missions)){
         merged.missions = s.missions.map(function(m){
           var prev = o.missions.filter(function(p){ return p && p.text === m.text; })[0];
-          return { text: m.text, done: prev ? !!prev.done : !!m.done };
+          return { text: m.text, done: prev ? (!!prev.done || !!m.done) : !!m.done };
         });
       } else if(Array.isArray(o.missions) && !s.missions){
         merged.missions = o.missions;
